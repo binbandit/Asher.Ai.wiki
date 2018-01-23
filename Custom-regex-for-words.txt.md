@@ -1,4 +1,4 @@
-`compromise` provides a neat way to lookup/grab words in a text, based on their parsed, interpreted representations- as opposed to just their characters.
+`Asher` uses the nlp system called [`compromise`](https://github.com/spencermountain/compromise), it provides a neat way to lookup/grab words in a text, based on their parsed, interpreted representations- as opposed to just their characters.
 
 For ease of use, it *superficially* resembles regex.
 
@@ -97,7 +97,7 @@ let matches = nlp('John eats glue').match('eats glue$').out('text')
 ### Negative
 you can specify a not-match with a `!` character:
 ```js
-str='Homer Simpson and Homer Adkins'
+str = 'Homer Simpson and Homer Adkins'
 nlp(str).match('homer !simpson').out()
 //'Homer Adkins'
 ```
@@ -105,14 +105,14 @@ nlp(str).match('homer !simpson').out()
 ### Range
 you can specify a max, min number of wildcard terms, like this:
 ```js
-str='homer j j j j simpson'
+str = 'homer j j j j simpson'
 nlp(str).match('homer #Acronym{2,6} simpson').out()
 ```
 
 ### Prefix, suffix, infix
 you can look for sub-word matches, using the `_` character:
 ```js
-var r= nlp(`it's kind of a funny story`)
+var r = nlp(`it's kind of a funny story`)
 r.match('_nny') //funny
 r.match('fu_')  //funny
 r.match('_nn_') //funny
